@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Automation Startup Playbook</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8e8f0;
+    --muted: #8888a0;
+    --accent: #6c6fff;
+    --accent2: #a78bfa;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --red: #f87171;
+    --coral: #fb923c;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Layout */
+  .shell { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-header {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .logo-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 400;
+  }
+
+  .nav-section {
+    padding: 12px 12px 0;
+  }
+
+  .nav-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 8px 4px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--muted);
+    transition: all 0.15s;
+    border: 1px solid transparent;
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active {
+    background: rgba(108,111,255,0.12);
+    color: var(--accent2);
+    border-color: rgba(108,111,255,0.2);
+  }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+    opacity: 0.5;
+  }
+
+  .nav-item.active .nav-dot { opacity: 1; }
+
+  .main {
+    flex: 1;
+    overflow-y: auto;
+    max-width: 800px;
+  }
+
+  .page { display: none; padding: 40px 48px 80px; }
+  .page.active { display: block; }
+
+  /* Typography */
+  .page-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    margin: 28px 0 12px;
+  }
+
+  p { color: #b0b0c8; line-height: 1.75; margin-bottom: 12px; }
+
+  strong { color: var(--text); font-weight: 500; }
+
+  /* Components */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .pill-green { background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+  .pill-amber { background: rgba(251,191,36,0.12); color: var(--amber); border: 1px solid rgba(251,191,36,0.2); }
+  .pill-red { background: rgba(248,113,113,0.12); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
+  .pill-purple { background: rgba(167,139,250,0.12); color: var(--accent2); border: 1px solid rgba(167,139,250,0.2); }
+  .pill-blue { background: rgba(108,111,255,0.1); color: #818cf8; border: 1px solid rgba(108,111,255,0.2); }
+  .pill-coral { background: rgba(251,146,60,0.1); color: var(--coral); border: 1px solid rgba(251,146,60,0.2); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  .step-block {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    background: rgba(108,111,255,0.1);
+    border: 1px solid rgba(108,111,255,0.2);
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-content .step-title {
+    font-weight: 500;
+    color: var(--text);
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+
+  .step-content p { margin: 0; font-size: 13px; }
+
+  .warning-box {
+    background: rgba(251,191,36,0.05);
+    border: 1px solid rgba(251,191,36,0.2);
+    border-left: 3px solid var(--amber);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+
+  .warning-box .wlabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .warning-box p { color: #c0b070; font-size: 13px; margin: 0; }
+
+  .truth-box {
+    background: rgba(248,113,113,0.05);
+    border: 1px solid rgba(248,113,113,0.15);
+    border-left: 3px solid var(--red);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+
+  .truth-box .tlabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--red);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .truth-box p { color: #c08080; font-size: 13px; margin: 0; }
+
+  .good-box {
+    background: rgba(52,211,153,0.05);
+    border: 1px solid rgba(52,211,153,0.15);
+    border-left: 3px solid var(--green);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+
+  .good-box .glabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--green);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .good-box p { color: #70c0a0; font-size: 13px; margin: 0; }
+
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border2);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 24px;
+  }
+
+  .tl-dot {
+    position: absolute;
+    left: -24px;
+    top: 4px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+
+  .tl-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+
+  .tl-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .tl-body { font-size: 13px; color: #9090b0; }
+
+  .kv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+
+  .kv-row:last-child { border-bottom: none; }
+  .kv-key { font-size: 13px; color: var(--muted); flex-shrink: 0; max-width: 200px; }
+  .kv-val { font-size: 13px; color: var(--text); text-align: right; }
+
+  .tool-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    margin: 4px;
+  }
+
+  .tool-badge .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  .mistake-item {
+    display: flex;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mistake-item:last-child { border-bottom: none; }
+
+  .mistake-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--red);
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  .big-stat {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent2);
+    line-height: 1;
+  }
+
+  .big-stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .routine-block {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .routine-block:last-child { border-bottom: none; }
+
+  .routine-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    width: 80px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .routine-text { font-size: 13px; color: #b0b0c8; }
+
+  .offer-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .offer-header {
+    padding: 14px 18px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .offer-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .offer-body { padding: 14px 18px; background: var(--surface); }
+
+  ul.plain {
+    list-style: none;
+    padding: 0;
+  }
+
+  ul.plain li {
+    padding: 5px 0;
+    font-size: 13px;
+    color: #9090b0;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  ul.plain li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+  }
+
+  .phase-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .phase-0 { background: rgba(167,139,250,0.1); color: var(--accent2); }
+  .phase-1 { background: rgba(52,211,153,0.1); color: var(--green); }
+  .phase-2 { background: rgba(251,191,36,0.1); color: var(--amber); }
+  .phase-3 { background: rgba(251,146,60,0.1); color: var(--coral); }
+  .phase-4 { background: rgba(108,111,255,0.1); color: #818cf8; }
+
+  .ceo-principle {
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ceo-principle::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+
+  .ceo-principle .cp-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .ceo-principle p { font-size: 13px; margin: 0; }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  @media (max-width: 700px) {
+    .sidebar { display: none; }
+    .page { padding: 24px 20px 60px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">AI Agency Playbook</div>
+    <div class="logo-sub">Zero to Scaled — Complete Guide</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Foundation</div>
+    <div class="nav-item active" onclick="show('p0')"><div class="nav-dot"></div> What Is This Business?</div>
+    <div class="nav-item" onclick="show('p1')"><div class="nav-dot"></div> Business Models</div>
+    <div class="nav-item" onclick="show('p2')"><div class="nav-dot"></div> Choosing a Niche</div>
+    <div class="nav-item" onclick="show('p3')"><div class="nav-dot"></div> Services to Offer First</div>
+    <div class="nav-item" onclick="show('p4')"><div class="nav-dot"></div> Skills You Need</div>
+    <div class="nav-item" onclick="show('p5')"><div class="nav-dot"></div> Do You Need to Code?</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Tools & Setup</div>
+    <div class="nav-item" onclick="show('p6')"><div class="nav-dot"></div> AI Tools to Learn First</div>
+    <div class="nav-item" onclick="show('p7')"><div class="nav-dot"></div> Full Software Stack</div>
+    <div class="nav-item" onclick="show('p8')"><div class="nav-dot"></div> Website — When & How</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Roadmap</div>
+    <div class="nav-item" onclick="show('p9')"><div class="nav-dot"></div> 30-Day Plan</div>
+    <div class="nav-item" onclick="show('p10')"><div class="nav-dot"></div> 60-Day Plan</div>
+    <div class="nav-item" onclick="show('p11')"><div class="nav-dot"></div> 90-Day Plan</div>
+    <div class="nav-item" onclick="show('p12')"><div class="nav-dot"></div> 180-Day Plan</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Getting Clients</div>
+    <div class="nav-item" onclick="show('p13')"><div class="nav-dot"></div> First Client (No Experience)</div>
+    <div class="nav-item" onclick="show('p14')"><div class="nav-dot"></div> Portfolio Without Clients</div>
+    <div class="nav-item" onclick="show('p15')"><div class="nav-dot"></div> Freelancing vs Outreach</div>
+    <div class="nav-item" onclick="show('p16')"><div class="nav-dot"></div> Offers That Sell</div>
+    <div class="nav-item" onclick="show('p17')"><div class="nav-dot"></div> Pricing Your Services</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Building the Business</div>
+    <div class="nav-item" onclick="show('p18')"><div class="nav-dot"></div> Solo vs Hire</div>
+    <div class="nav-item" onclick="show('p19')"><div class="nav-dot"></div> Systems & Workflows</div>
+    <div class="nav-item" onclick="show('p20')"><div class="nav-dot"></div> Client Management</div>
+    <div class="nav-item" onclick="show('p21')"><div class="nav-dot"></div> SOPs & Documentation</div>
+    <div class="nav-item" onclick="show('p22')"><div class="nav-dot"></div> Recurring Revenue</div>
+    <div class="nav-item" onclick="show('p23')"><div class="nav-dot"></div> Scale: Freelancer → Agency</div>
+  </div>
+
+  <div class="nav-section" style="margin-bottom: 16px;">
+    <div class="nav-label">Mindset & Brand</div>
+    <div class="nav-item" onclick="show('p24')"><div class="nav-dot"></div> Daily Founder Routine</div>
+    <div class="nav-item" onclick="show('p25')"><div class="nav-dot"></div> Common Beginner Mistakes</div>
+    <div class="nav-item" onclick="show('p26')"><div class="nav-dot"></div> LinkedIn & Personal Brand</div>
+    <div class="nav-item" onclick="show('p27')"><div class="nav-dot"></div> Run Your Startup With AI</div>
+    <div class="nav-item" onclick="show('p28')"><div class="nav-dot"></div> Think Like a CEO</div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+<!-- P0: What Is This Business -->
+<section class="page active" id="p0">
+  <div class="page-eyebrow">Module 01 · Foundation</div>
+  <div class="page-title">What Is an AI Automation Business?</div>
+  <div class="page-subtitle">You don't build AI. You apply it. That distinction is everything — and most beginners get it backwards.</div>
+
+  <div class="truth-box">
+    <div class="tlabel">Hard Truth First</div>
+    <p>You are not building the next ChatGPT. You are not training models. You are a specialist who takes existing AI tools and connects them to business processes that are slow, expensive, or broken. That's the business. Don't complicate it.</p>
+  </div>
+
+  <h3>The Simple Definition</h3>
+  <p>An AI automation business finds repetitive, time-consuming tasks inside companies — things like answering customer emails, generating reports, scheduling, data entry, lead follow-up — and replaces or accelerates them using AI tools. You charge money for that time savings.</p>
+
+  <div class="card">
+    <div class="card-title">Real Example — Before vs After</div>
+    <div class="kv-row">
+      <div class="kv-key">Before (Manual)</div>
+      <div class="kv-val">A real estate agency has 1 person spending 4 hrs/day copying lead info from emails into a CRM, then sending follow-up messages manually.</div>
+    </div>
+    <div class="kv-row">
+      <div class="kv-key">After (You Build)</div>
+      <div class="kv-val">An automation reads the email, extracts lead data, adds it to the CRM, and sends a personalized follow-up — in 30 seconds, automatically.</div>
+    </div>
+    <div class="kv-row">
+      <div class="kv-key">What You Charge</div>
+      <div class="kv-val">$1,500–$3,000 to build + $300–$600/month to maintain. They save $4,000+/month in staff time. It's an easy yes.</div>
+    </div>
+  </div>
+
+  <h3>Three Core Activities</h3>
+  <div class="grid3">
+    <div class="card" style="margin:0">
+      <div style="color: var(--accent2); font-size: 11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">Identify</div>
+      <div class="card-title">Find the Pain</div>
+      <p style="font-size:13px;">Discover which business processes cost the most time and money. This is mostly conversations with business owners.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <div style="color: var(--green); font-size: 11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">Build</div>
+      <div class="card-title">Automate It</div>
+      <p style="font-size:13px;">Connect AI tools (ChatGPT, Claude) with automation platforms (Zapier, Make) to replace or speed up the process.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <div style="color: var(--amber); font-size: 11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; margin-bottom:8px;">Maintain</div>
+      <div class="card-title">Get Paid Monthly</div>
+      <p style="font-size:13px;">Charge a monthly retainer to monitor, improve, and maintain the automation. This is your recurring income.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>What Makes This Model Attractive Right Now</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-label">Barrier</div>
+      <div class="tl-title">No-code tools exist that didn't 3 years ago</div>
+      <div class="tl-body">Platforms like Make.com and n8n let non-engineers build automations that would've required a developer team in 2020.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--green)"></div>
+      <div class="tl-label">Demand</div>
+      <div class="tl-title">SMBs are desperate and undereducated</div>
+      <div class="tl-body">Small and medium businesses know AI exists but have no idea how to implement it. You become their expert — even if you learned it 3 months ago.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--amber)"></div>
+      <div class="tl-label">Economics</div>
+      <div class="tl-title">High margins, low overhead</div>
+      <div class="tl-body">You need a laptop, a few SaaS subscriptions (~$100/month total), and a brain. No inventory, no office, no manufacturing.</div>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <div class="wlabel">Reality Check</div>
+    <p>The market is growing but getting more competitive fast. The window where "I know how to use Make.com" is impressive is closing. You need to pick a niche and get results for clients quickly, or you'll be competing on price with people charging $5/hour in 12 months.</p>
+  </div>
+</section>
+
+<!-- P1: Business Models -->
+<section class="page" id="p1">
+  <div class="page-eyebrow">Module 02 · Foundation</div>
+  <div class="page-title">Best Business Models for Beginners</div>
+  <div class="page-subtitle">Five models exist. Two are right for you right now. The other three are traps that will waste your first year.</div>
+
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-name">Model 1: Done-For-You (DFY) Agency</div>
+      <span class="pill pill-green">Best for beginners</span>
+    </div>
+    <div class="offer-body">
+      <p style="font-size:13px; margin-bottom:10px;">You build automations for clients and charge a project fee + monthly retainer. They give you access to their tools, you build the system, you maintain it.</p>
+      <div class="kv-row" style="padding:6px 0;"><div class="kv-key">Income range</div><div class="kv-val">$2k–$10k/project + $300–$1k/month</div></div>
+      <div class="kv-row" style="padding:6px 0;"><div class="kv-key">Startup cost</div><div class="kv-val">Under $200</div></div>
+      <div class="kv-row" style="padding:6px 0;"><div class="kv-key">Time to first client</div><div class="kv-val">2–6 weeks with focused effort</div></div>
+      <div class="kv-row" style="padding:6px 0; border:none;"><div class="kv-key">Risk</div><div class="kv-val">Low — sell first, build second</div></div>
+    </div>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-name">Model 2: Productized Service</div>
+      <span class="pill pill-green">Best for beginners</span>
+    </div>
+    <div class="offer-body">
+      <p style="font-size:13px; margin-bottom:10px;">You offer one specific automation as a fixed-scope, fixed-price product. Example: "AI Customer Support Chatbot for E-commerce — $1,500 setup." Same system, sold to multiple clients in the same industry.</p>
+      <div class="kv-row" style="padding:6px 0;"><div class="kv-key">Income range</div><div class="kv-val">$1k–$5k per sale, scalable</div></div>
+      <div class="kv-row" style="padding:6px 0;"><div class="kv-key">Key advantage</div><div class="kv-val">Build once, sell many times</div></div>
+      <div class="kv-row" style="padding:6px 0; border:none;"><div class="kv-key">Best path</div><div class="kv-val">Start DFY → identify what you build most → productize it</div></div>
+    </div>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-name">Model 3: SaaS (Software as a Service)</div>
+      <span class="pill pill-red">Avoid initially</span>
+    </div>
+    <div class="offer-body">
+      <p style="font-size:13px;">You build a software product and charge monthly subscriptions. Sounds great. The problem: it requires 6–18 months to build, real engineering, and significant funding or runway. You'll run out of money before you get traction. Do this after proving a productized service.</p>
+    </div>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-name">Model 4: Course / Education</div>
+      <span class="pill pill-amber">Later — year 2+</span>
+    </div>
+    <div class="offer-body">
+      <p style="font-size:13px;">Teach others how to build AI automations. Only valuable once you have proven results, a case study, and an audience. Trying to sell education with no track record is nearly impossible and embarrassing. Get results first.</p>
+    </div>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-name">Model 5: White-label / Subcontract</div>
+      <span class="pill pill-purple">Secondary income</span>
+    </div>
+    <div class="offer-body">
+      <p style="font-size:13px;">Build automations for other agencies under their brand. Easy way to get paid while learning, but your ceiling is low and you build someone else's business. Use it for cash flow while building your own client base in parallel.</p>
+    </div>
+  </div>
+
+  <div class="good-box">
+    <div class="glabel">The Right Path</div>
+    <p>Start with DFY (custom projects). After 3–4 similar projects, notice the pattern. Package that pattern into a productized service. Sell the same solution repeatedly. Then and only then, consider SaaS if demand justifies it.</p>
+  </div>
+</section>
+
+<!-- P2: Niche -->
+<section class="page" id="p2">
+  <div class="page-eyebrow">Module 03 · Foundation</div>
+  <div class="page-title">How to Choose a Profitable Niche</div>
+  <div class="page-subtitle">The niche question trips up 80% of beginners. They pick too broad, too narrow, or too trendy. Here's the actual framework.</div>
+
+  <div class="truth-box">
+    <div class="tlabel">Uncomfortable Truth</div>
+    <p>"AI automation" is not a niche. "AI for businesses" is not a niche. A niche is: who (specific type of business) + what problem + what outcome. Example: AI lead follow-up for real estate agencies so they never lose a cold lead again.</p>
+  </div>
+
+  <h3>The Niche Selection Formula</h3>
+  <div class="card">
+    <div style="font-family: 'DM Mono', monospace; font-size: 14px; color: var(--accent2); line-height: 2.2; text-align: center; padding: 8px 0;">
+      [Industry] + [Specific Problem] + [Measurable Outcome]
+    </div>
+  </div>
+
+  <h3>5 Niches With Real Demand Right Now</h3>
+
+  <div class="step-block">
+    <div class="step-num">01</div>
+    <div class="step-content">
+      <div class="step-title">Real Estate Agencies</div>
+      <p>Lead capture, CRM automation, follow-up sequences, property description generation. Agents waste 60% of their day on admin. They have budget. They're not tech-savvy enough to do it themselves.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">02</div>
+    <div class="step-content">
+      <div class="step-title">E-commerce Stores</div>
+      <p>AI customer support chatbots, returns/FAQ automation, product description generation, inventory alerts, abandoned cart follow-ups. High volume = high pain = high willingness to pay.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">03</div>
+    <div class="step-content">
+      <div class="step-title">Healthcare Clinics / Med Spas</div>
+      <p>Appointment scheduling automation, patient follow-up, intake forms, FAQs. Compliance is tricky (avoid HIPAA patient data initially) but appointment and marketing automation is fair game.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">04</div>
+    <div class="step-content">
+      <div class="step-title">Marketing Agencies</div>
+      <p>Content repurposing (blog → LinkedIn → tweet → email), reporting automation, client briefing, SEO content generation. Agencies are already tech-forward and understand ROI arguments.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">05</div>
+    <div class="step-content">
+      <div class="step-title">Recruitment / HR Firms</div>
+      <p>CV screening, candidate outreach, interview scheduling, job description generation, onboarding document automation. High volume, massive time waste — perfect for automation.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>How to Validate Your Niche Before Committing</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-label">Step 1</div>
+      <div class="tl-title">Talk to 10 businesses in that niche</div>
+      <div class="tl-body">Not sell — just ask: "What's your most time-consuming repetitive task?" If 7 out of 10 say the same thing, you have a niche. If answers scatter, keep asking.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-label">Step 2</div>
+      <div class="tl-title">Check if they have budget</div>
+      <div class="tl-body">Solopreneurs making $2k/month cannot afford your services. Target businesses with 5+ employees or $500k+ revenue. Real estate, legal, medical, and e-commerce typically qualify.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-label">Step 3</div>
+      <div class="tl-title">Check if the problem is automatable</div>
+      <div class="tl-body">Not everything should be automated. A problem is automatable if it's repetitive, rule-based, high-volume, and doesn't require complex human judgment on every step.</div>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <div class="wlabel">Don't Do This</div>
+    <p>Don't pick a niche because it's "trendy" (Web3, NFT automation, crypto bots). Don't pick based on what you personally find interesting. Pick based on where pain is highest, budget is clear, and you can reach decision-makers easily.</p>
+  </div>
+</section>
+
+<!-- P3: Services -->
+<section class="page" id="p3">
+  <div class="page-eyebrow">Module 04 · Foundation</div>
+  <div class="page-title">Which Services to Offer First</div>
+  <div class="page-subtitle">Offer too many services and you'll build nothing well. These four are your starting menu — in order of easiest to deliver.</div>
+
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-name">1. AI Chatbot / Customer Support Bot</div>
+      <span class="pill pill-green">Easiest to sell</span>
+    </div>
+    <div class="offer-body">
+      <p style="font-size:13px; margin-bottom:10px;">A chatbot on a business's website that answers FAQs, qualifies leads, books appointments, and handles simple support requests — trained on their own documents.</p>
+      <p style="font-size:13px; color: var(--muted);">Tools: Voiceflow, Botpress, or custom with OpenAI API + a simple frontend. Every business understands "chatbot." Easy to demo. Tangible. Quick to build.</p>
+    </div>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-name">2. Lead Follow-Up Automation</div>
+      <span class="pill pill-green">Easiest ROI to prove</span>
+    </div>
+    <div class="offer-body">
+      <p style="font-size:13px; margin-bottom:10px;">When a lead fills a form or sends an email, an automated system qualifies them, sends personalized follow-ups, adds them to the CRM, and notifies the sales team — without any manual work.</p>
+      <p style="font-size:13px; color: var(--muted);">Tools: Make.com or Zapier + OpenAI + their CRM (HubSpot, GoHighLevel). This is the single most common automation small businesses need and never build.</p>
+    </div>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-name">3. AI Content Creation Pipeline</div>
+      <span class="pill pill-purple">Easiest to demo</span>
+    </div>
+    <div class="offer-body">
+      <p style="font-size:13px; margin-bottom:10px;">A system that takes one piece of content (a blog post, a video transcript) and automatically creates LinkedIn posts, tweets, email newsletters, and short-form content from it.</p>
+      <p style="font-size:13px; color: var(--muted);">Tools: Make.com + Claude/GPT-4 + Airtable + Buffer/Hootsuite. Marketing agencies and coaches love this because content creation is their biggest bottleneck.</p>
+    </div>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-header">
+      <div class="offer-name">4. Document / Data Processing Automation</div>
+      <span class="pill pill-amber">Highest complexity — do last</span>
+    </div>
+    <div class="offer-body">
+      <p style="font-size:13px; margin-bottom:10px;">AI reads invoices, contracts, or forms, extracts key information, and pushes it into spreadsheets or systems automatically. Huge demand in accounting, legal, and logistics.</p>
+      <p style="font-size:13px; color: var(--muted);">Tools: Make.com + OpenAI Vision/Claude + Google Sheets or Notion. More complex than the others — start here only after you're confident with the first three.</p>
+    </div>
+  </div>
+
+  <div class="good-box">
+    <div class="glabel">The Rule</div>
+    <p>Offer ONE service when you start. Master it. Get two or three case studies. Then add a second. Offering five services with zero case studies means you're a generalist nobody trusts. One specific service + one clear niche = you stand out.</p>
+  </div>
+</section>
+
+<!-- P4: Skills -->
+<section class="page" id="p4">
+  <div class="page-eyebrow">Module 05 · Foundation</div>
+  <div class="page-title">Skills You Need vs Skills to Skip</div>
+  <div class="page-subtitle">Most beginners spend their first three months learning the wrong things. Here's exactly what to prioritize.</div>
+
+  <h3>Must-Have Skills (Learn These First)</h3>
+
+  <div class="step-block">
+    <div class="step-num">01</div>
+    <div class="step-content">
+      <div class="step-title">Prompt Engineering</div>
+      <p>The ability to write effective instructions for AI models to get consistent, accurate outputs. This is your core technical skill. Without it, your automations produce garbage. Time to learn: 2 weeks of practice.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">02</div>
+    <div class="step-content">
+      <div class="step-title">Make.com or n8n (Workflow Automation)</div>
+      <p>This is how you connect everything. Think of it as plumbing — it moves data between apps and triggers AI when needed. Make.com is easier for beginners; n8n is more powerful for complex builds. Learn one well.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">03</div>
+    <div class="step-content">
+      <div class="step-title">Sales & Discovery Calls</div>
+      <p>You cannot outsource sales when you're starting. You need to run a 30-min discovery call, identify the client's real problem, and present a solution. This is more valuable than any technical skill in year one.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">04</div>
+    <div class="step-content">
+      <div class="step-title">Proposal Writing</div>
+      <p>How to write a clear, compelling document that explains the problem, your solution, the outcome, and the price — in language the business owner understands. Non-technical. Critical.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">05</div>
+    <div class="step-content">
+      <div class="step-title">Basic API Understanding</div>
+      <p>You don't need to code. But you need to understand what an API is, what a webhook does, and how authentication (API keys) works. This knowledge takes 3–4 days to get comfortable with.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Optional / Later Skills</h3>
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <div class="card-title">Python basics</div>
+      <p style="font-size:13px;">Useful for custom logic Make.com can't handle. Learn after 3 months once you identify gaps. Not required upfront.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <div class="card-title">Vector databases</div>
+      <p style="font-size:13px;">Pinecone, Weaviate — for advanced RAG systems. Year 2 territory unless a client specifically needs it.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <div class="card-title">LangChain / LlamaIndex</div>
+      <p style="font-size:13px;">Frameworks for building complex AI pipelines. Skip until you have a use case that demands them.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <div class="card-title">Full-stack development</div>
+      <p style="font-size:13px;">Building custom web apps from scratch. Hire a developer if a client needs this. Don't spend 6 months learning it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- P5: Coding -->
+<section class="page" id="p5">
+  <div class="page-eyebrow">Module 06 · Foundation</div>
+  <div class="page-title">Do You Need to Code?</div>
+  <div class="page-subtitle">Short answer: No. Honest answer: Partially. Here's the real picture.</div>
+
+  <div class="grid3" style="margin-bottom: 24px;">
+    <div style="text-align:center; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius:10px;">
+      <div class="big-stat" style="color: var(--green)">70%</div>
+      <div class="big-stat-label">of projects doable<br>with zero code</div>
+    </div>
+    <div style="text-align:center; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius:10px;">
+      <div class="big-stat" style="color: var(--amber)">20%</div>
+      <div class="big-stat-label">need light scripting<br>(JSON, basic Python)</div>
+    </div>
+    <div style="text-align:center; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius:10px;">
+      <div class="big-stat" style="color: var(--red)">10%</div>
+      <div class="big-stat-label">need real dev work<br>(hire or skip these)</div>
+    </div>
+  </div>
+
+  <h3>What "No Code" Actually Means In This Context</h3>
+  <p>You can build most client automations using Make.com, Zapier, Voiceflow, or n8n with no traditional coding. These platforms have visual, drag-and-drop interfaces. You connect blocks, set conditions, and configure API calls — all without writing Python or JavaScript.</p>
+
+  <div class="card">
+    <div class="card-title">What You WILL Need Comfortably</div>
+    <div class="kv-row"><div class="kv-key">JSON</div><div class="kv-val">Reading and writing simple data structures. Make.com uses JSON heavily. 2–3 hours to get comfortable.</div></div>
+    <div class="kv-row"><div class="kv-key">Regex (basic)</div><div class="kv-val">Pattern matching to extract info from text. Useful in 30% of builds. Learn as needed.</div></div>
+    <div class="kv-row"><div class="kv-key">Webhook logic</div><div class="kv-val">Understanding how apps talk to each other via HTTP requests. Not coding — more like plumbing knowledge.</div></div>
+    <div class="kv-row"><div class="kv-key">Basic SQL (optional)</div><div class="kv-val">If clients use databases like Airtable or Supabase. Not required initially.</div></div>
+  </div>
+
+  <div class="good-box">
+    <div class="glabel">Use AI to Handle Code Gaps</div>
+    <p>When you hit a problem that needs code, describe it to Claude or ChatGPT. It writes the Python/JavaScript for you. You paste it into Make.com's "Code" module. This covers 90% of cases where code would otherwise block you. The skill you need is knowing what to ask — not how to write the syntax.</p>
+  </div>
+
+  <div class="warning-box">
+    <div class="wlabel">The Ceiling Problem</div>
+    <p>If you never learn any technical fundamentals, your ceiling will be low. You'll constantly be blocked. The goal isn't to become a developer — it's to not be paralyzed every time a client's system is slightly unusual. Spend 30 minutes a day on technical fundamentals for the first 90 days.</p>
+  </div>
+</section>
+
+<!-- P6: Tools -->
+<section class="page" id="p6">
+  <div class="page-eyebrow">Module 07 · Tools</div>
+  <div class="page-title">AI & Automation Tools to Learn First</div>
+  <div class="page-subtitle">Learn these 6 tools in order. Everything else is secondary until you've built at least 3 real projects.</div>
+
+  <div class="step-block">
+    <div class="step-num">01</div>
+    <div class="step-content">
+      <div class="step-title">Make.com (formerly Integromat)</div>
+      <p><span class="pill pill-green" style="margin-right:6px">Priority #1</span> Your main automation engine. Learn to build scenarios, set triggers, use HTTP modules, parse JSON, and connect to APIs. Free plan available. 2 weeks to become functional, 2 months to be genuinely good.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">02</div>
+    <div class="step-content">
+      <div class="step-title">OpenAI API / Claude API</div>
+      <p><span class="pill pill-green" style="margin-right:6px">Priority #2</span> The AI brain inside your automations. Learn to write system prompts, user prompts, control output format (JSON mode), and manage token costs. Claude is better for long documents; GPT-4o is better for multimodal tasks.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">03</div>
+    <div class="step-content">
+      <div class="step-title">Voiceflow or Botpress</div>
+      <p><span class="pill pill-purple" style="margin-right:6px">Priority #3</span> For building chatbots visually. Voiceflow is easier; Botpress is more customizable. Pick one. Use it for your chatbot service line — it produces demos that look professional fast.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">04</div>
+    <div class="step-content">
+      <div class="step-title">Airtable or Notion</div>
+      <p><span class="pill pill-amber" style="margin-right:6px">Priority #4</span> Flexible databases that store and serve data for your automations. Most clients you'll serve will be using one of these. Knowing how to structure data here is fundamental.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">05</div>
+    <div class="step-content">
+      <div class="step-title">GoHighLevel or HubSpot CRM</div>
+      <p><span class="pill pill-blue" style="margin-right:6px">Priority #5</span> Your clients' CRM systems. GoHighLevel is the dominant platform for small business clients, and knowing it well creates an entire sub-niche of GHL automation work. HubSpot is for mid-market.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">06</div>
+    <div class="step-content">
+      <div class="step-title">n8n (self-hosted)</div>
+      <p><span class="pill pill-coral" style="margin-right:6px">Priority #6</span> The open-source alternative to Make.com. More powerful for complex multi-step workflows. Self-host on a $5/month VPS. When Make.com's limitations start frustrating you (around month 3), n8n is the answer.</p>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <div class="wlabel">Tool Trap</div>
+    <p>Do not spend month 1 learning 12 different tools. Pick Make.com + OpenAI API. Build something real. The fastest way to learn a tool is building a project that requires it — not watching tutorials about it.</p>
+  </div>
+</section>
+
+<!-- P7: Software Stack -->
+<section class="page" id="p7">
+  <div class="page-eyebrow">Module 08 · Tools</div>
+  <div class="page-title">Full Software Stack for Your Startup</div>
+  <div class="page-subtitle">This is what your business runs on. Total cost: approximately $80–$120/month when starting out.</div>
+
+  <h3>Automation & AI (Core)</h3>
+  <div class="kv-row"><div class="kv-key">Make.com</div><div class="kv-val pill pill-green">$10–29/month — your main build platform</div></div>
+  <div class="kv-row"><div class="kv-key">OpenAI API</div><div class="kv-val pill pill-green">Pay-per-use — budget $20–50/month for prototyping</div></div>
+  <div class="kv-row"><div class="kv-key">Anthropic API (Claude)</div><div class="kv-val pill pill-purple">Pay-per-use — use for long-form content tasks</div></div>
+  <div class="kv-row"><div class="kv-key">Voiceflow</div><div class="kv-val pill pill-blue">Free tier initially, $50/month when billing clients</div></div>
+
+  <h3>Client Delivery</h3>
+  <div class="kv-row"><div class="kv-key">Loom</div><div class="kv-val">Free — screen recording for client updates & demos</div></div>
+  <div class="kv-row"><div class="kv-key">Notion</div><div class="kv-val">Free — client portals, SOPs, documentation</div></div>
+  <div class="kv-row"><div class="kv-key">Calendly</div><div class="kv-val">Free tier — booking discovery calls</div></div>
+
+  <h3>Business Operations</h3>
+  <div class="kv-row"><div class="kv-key">Stripe or Wise</div><div class="kv-val">Payment processing — free to set up, % per transaction</div></div>
+  <div class="kv-row"><div class="kv-key">Notion or ClickUp</div><div class="kv-val">Project management — free tier sufficient for 1–5 clients</div></div>
+  <div class="kv-row"><div class="kv-key">Google Workspace</div><div class="kv-val">$6/month — professional email with your domain</div></div>
+
+  <h3>Marketing & Sales</h3>
+  <div class="kv-row"><div class="kv-key">LinkedIn</div><div class="kv-val">Free — your primary client acquisition channel</div></div>
+  <div class="kv-row"><div class="kv-key">Apollo.io</div><div class="kv-val">Free tier — finding contact info for outreach</div></div>
+  <div class="kv-row"><div class="kv-key">Instantly.ai or Lemlist</div><div class="kv-val">$30–40/month — cold email outreach at scale (month 2+)</div></div>
+
+  <h3>Website</h3>
+  <div class="kv-row"><div class="kv-key">Framer or Webflow</div><div class="kv-val">$15–23/month — best for professional agency sites</div></div>
+  <div class="kv-row"><div class="kv-key">Carrd.co</div><div class="kv-val">$9/year — acceptable minimal option for month 1</div></div>
+
+  <div class="good-box">
+    <div class="glabel">The Real Stack Priority</div>
+    <p>Day 1: Make.com (free) + OpenAI API + Google Workspace + Stripe. That's it. Add tools only when a specific client need requires them. Don't build infrastructure for problems you don't have yet.</p>
+  </div>
+</section>
+
+<!-- P8: Website -->
+<section class="page" id="p8">
+  <div class="page-eyebrow">Module 09 · Tools</div>
+  <div class="page-title">Website — Do You Need One & When?</div>
+  <div class="page-subtitle">Most beginners build a website before they have a single client or a defined offer. That's backwards.</div>
+
+  <div class="truth-box">
+    <div class="tlabel">Hard Truth</div>
+    <p>Your first 3 clients will come from direct outreach and referrals — not from your website. A website does not get you clients. A good offer delivered to the right people gets you clients. Build the offer first.</p>
+  </div>
+
+  <h3>The Timeline for Website Development</h3>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot" style="background: var(--muted)"></div>
+      <div class="tl-label">Month 0–1</div>
+      <div class="tl-title">You do not need a website</div>
+      <div class="tl-body">A LinkedIn profile + a simple Notion page describing your offer is enough to look credible. Use that time to do outreach instead.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background: var(--amber)"></div>
+      <div class="tl-label">Month 1–2</div>
+      <div class="tl-title">Get a domain and minimal one-pager</div>
+      <div class="tl-body">Once you have a defined offer, buy a domain ($10–15/year on Namecheap or Porkbun). Build a single-page site on Carrd ($9/year) or a free Framer template. Hero + what you do + case study + contact. Done.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background: var(--green)"></div>
+      <div class="tl-label">Month 3–4</div>
+      <div class="tl-title">Proper website after first case study</div>
+      <div class="tl-body">Once you have one real result to show, build a proper 3–5 page site. Home → Services → Case Study → Contact. Framer or Webflow. A case study on your site is worth 10x more than a beautiful design without one.</div>
+    </div>
+  </div>
+
+  <h3>Domain & Hosting Advice</h3>
+  <div class="card">
+    <div class="kv-row"><div class="kv-key">Where to buy domain</div><div class="kv-val">Namecheap or Porkbun — both are cheap, reliable, and have no dark patterns</div></div>
+    <div class="kv-row"><div class="kv-key">Domain format</div><div class="kv-val">YourNameAI.com or YourAgencyName.com — keep it simple, easy to spell</div></div>
+    <div class="kv-row"><div class="kv-key">Website builder</div><div class="kv-val">Framer (easiest to look good fast) or Webflow (more customizable). Avoid WordPress unless you know it.</div></div>
+    <div class="kv-row"><div class="kv-key">What goes on the site</div><div class="kv-val">What you do → who you do it for → the result you get them → one case study → book a call CTA</div></div>
+  </div>
+
+  <div class="warning-box">
+    <div class="wlabel">Common Mistake</div>
+    <p>Spending 3 weeks designing a website before talking to a single client. The website reflects your offer. If you don't know your offer yet, the website will be vague — and vague websites convert nobody.</p>
+  </div>
+</section>
+
+<!-- P9: 30 Days -->
+<section class="page" id="p9">
+  <div class="page-eyebrow">Module 10 · Roadmap</div>
+  <div class="page-title">Days 1–30: The Foundation Sprint</div>
+  <div class="page-subtitle">Your only goal this month: get clear on your offer and talk to real businesses. Nothing else matters yet.</div>
+
+  <span class="phase-badge phase-1" style="margin-bottom:20px; display:inline-block;">Phase 1 — Foundation</span>
+
+  <h3>Week 1: Learn the Minimum</h3>
+  <div class="step-block"><div class="step-num">1</div><div class="step-content"><div class="step-title">Complete Make.com beginner course</div><p>Use Make.com's own free tutorials. Build 3 practice scenarios yourself — even silly ones. You learn by building, not watching.</p></div></div>
+  <div class="step-block"><div class="step-num">2</div><div class="step-content"><div class="step-title">Get an OpenAI API key and call it from Make</div><p>Make a simple flow: trigger → send text to GPT → return response. This proves you can connect AI to a system. Takes 2 hours.</p></div></div>
+  <div class="step-block"><div class="step-num">3</div><div class="step-content"><div class="step-title">Decide your niche and your one service</div><p>Use the formula: [Industry] + [Specific Problem] + [Outcome]. Write it in one sentence. If it's longer than 15 words, it's not clear enough.</p></div></div>
+
+  <h3>Week 2: Research & Talk</h3>
+  <div class="step-block"><div class="step-num">4</div><div class="step-content"><div class="step-title">Research 30 target businesses</div><p>Find 30 specific companies in your niche on LinkedIn, Google Maps, or industry directories. Collect: company name, owner/decision-maker name, email/LinkedIn, and what they do.</p></div></div>
+  <div class="step-block"><div class="step-num">5</div><div class="step-content"><div class="step-title">Talk to 5 of them (not pitch — listen)</div><p>Send a DM or email: "I'm researching how [niche] businesses manage [process]. Could I ask 5 quick questions? No selling." Get on a 15-min call. Listen. This will shape your offer.</p></div></div>
+
+  <h3>Week 3: Build Portfolio Proof</h3>
+  <div class="step-block"><div class="step-num">6</div><div class="step-content"><div class="step-title">Build a demo automation for a fake business</div><p>Create a complete, working automation as if you built it for a real client. A lead capture bot for a fictional real estate agency. Record a Loom walkthrough. This becomes your portfolio.</p></div></div>
+  <div class="step-block"><div class="step-num">7</div><div class="step-content"><div class="step-title">Set up LinkedIn profile properly</div><p>Banner: what you do. Headline: "I help [niche] automate [problem] using AI." About section: problem → your solution → who you've helped. No experience yet? Describe your demo project.</p></div></div>
+
+  <h3>Week 4: First Outreach</h3>
+  <div class="step-block"><div class="step-num">8</div><div class="step-content"><div class="step-title">Send 20 personalized outreach messages</div><p>LinkedIn DM or email. Personalized — reference something specific about them. Offer the demo video. Aim for a discovery call. Expect 5–15% reply rate. That's normal.</p></div></div>
+  <div class="step-block"><div class="step-num">9</div><div class="step-content"><div class="step-title">Run discovery calls</div><p>30 minutes. Ask: What's your biggest time-wasting task? How many hours per week? What would solving it mean for you? Then present your solution and ask if they'd like a proposal.</p></div></div>
+
+  <div class="good-box">
+    <div class="glabel">Day 30 Success Metric</div>
+    <p>You've talked to at least 10 businesses. You have a clear one-sentence offer. You have one demo project in your portfolio. You've sent 20 outreach messages. If you did all this, you are ahead of 90% of people who say they're "starting an AI agency."</p>
+  </div>
+</section>
+
+<!-- P10: 60 Days -->
+<section class="page" id="p10">
+  <div class="page-eyebrow">Module 11 · Roadmap</div>
+  <div class="page-title">Days 31–60: Land First Client</div>
+  <div class="page-subtitle">This phase is about converting outreach into paid work — even if the first client pays very little. Proof matters more than price right now.</div>
+
+  <span class="phase-badge phase-2" style="margin-bottom:20px; display:inline-block;">Phase 2 — First Revenue</span>
+
+  <div class="truth-box">
+    <div class="tlabel">Uncomfortable Reality</div>
+    <p>Your first client will likely pay you less than you want, ask for more than they should, and take longer to close than you expect. This is normal. Take the project anyway if the problem is in your niche. The case study is worth more than the money at this stage.</p>
+  </div>
+
+  <h3>Week 5–6: Close First Client</h3>
+  <div class="step-block"><div class="step-num">1</div><div class="step-content"><div class="step-title">Increase outreach volume to 30–50/week</div><p>More at-bats means more chances. Use Apollo.io to find contacts. LinkedIn + email in combination. Track everything in a simple spreadsheet.</p></div></div>
+  <div class="step-block"><div class="step-num">2</div><div class="step-content"><div class="step-title">Offer a paid pilot project</div><p>If someone's interested but hesitant, offer a "60-day pilot" for 50% of your normal price. Reduces their risk. Gets you a paying client and a real case study. Never work for free — even $200 changes the relationship dynamic.</p></div></div>
+  <div class="step-block"><div class="step-num">3</div><div class="step-content"><div class="step-title">Send a clear proposal document</div><p>Problem section → your solution (specific, not vague) → deliverables list → timeline → price → payment terms → what you need from them. Keep it under 2 pages. Long proposals lose deals.</p></div></div>
+
+  <h3>Week 7–8: Deliver and Document</h3>
+  <div class="step-block"><div class="step-num">4</div><div class="step-content"><div class="step-title">Build and deliver the first project</div><p>Communicate weekly. Send a Loom video update every 5 days. Under-promise and over-deliver on timeline. The first project is about trust, not perfection.</p></div></div>
+  <div class="step-block"><div class="step-num">5</div><div class="step-content"><div class="step-title">Document every step you take</div><p>Every workflow you build, every prompt you write — save it. This becomes your first SOP and speeds up all future projects. Don't build the same thing twice from scratch.</p></div></div>
+  <div class="step-block"><div class="step-num">6</div><div class="step-content"><div class="step-title">Ask for testimonial and referral on delivery</div><p>After delivery: "Would you be willing to write 2–3 sentences about working with me that I can share with future clients? And do you know anyone in [niche] who might benefit from this?" Most will say yes to both.</p></div></div>
+
+  <div class="good-box">
+    <div class="glabel">Day 60 Success Metric</div>
+    <p>You have at least one paying client. You have a written or video testimonial. You have documented the project well enough that you could repeat it in half the time. Keep outreach going even while building — pipeline must never stop.</p>
+  </div>
+</section>
+
+<!-- P11: 90 Days -->
+<section class="page" id="p11">
+  <div class="page-eyebrow">Module 12 · Roadmap</div>
+  <div class="page-title">Days 61–90: Build Systems, Hit $3k/Month</div>
+  <div class="page-subtitle">This is where most beginners plateau. They get one client and stop doing outreach. Don't stop. Add systems so the work doesn't consume you.</div>
+
+  <span class="phase-badge phase-3" style="margin-bottom:20px; display:inline-block;">Phase 3 — Momentum</span>
+
+  <div class="step-block"><div class="step-num">1</div><div class="step-content"><div class="step-title">Land 2nd and 3rd clients</div><p>Use your first case study in all outreach. "I recently helped [type of business] automate [problem] — they now save X hours per week. Here's the 90-second demo." Results change everything in your outreach response rate.</p></div></div>
+
+  <div class="step-block"><div class="step-num">2</div><div class="step-content"><div class="step-title">Raise your prices with the 2nd client</div><p>If you charged $500 for the first project, charge $1,000–$1,500 for the second. You have proof now. Each project should cost more than the last until you hit market rate (~$3k–$5k for a standard automation project).</p></div></div>
+
+  <div class="step-block"><div class="step-num">3</div><div class="step-content"><div class="step-title">Add monthly retainers</div><p>After each project: "I also offer a monthly maintenance plan for $X/month. This covers bug fixes, updates, monitoring, and 2 new automation requests per month." Clients say yes more often than you expect.</p></div></div>
+
+  <div class="step-block"><div class="step-num">4</div><div class="step-content"><div class="step-title">Build your first SOPs</div><p>Write a step-by-step document for each service you've delivered. What questions to ask in discovery? What does the proposal look like? How do you build the automation? What does onboarding look like? Do this now while it's fresh.</p></div></div>
+
+  <div class="step-block"><div class="step-num">5</div><div class="step-content"><div class="step-title">Publish 2–3 posts per week on LinkedIn</div><p>Share what you're building (without revealing client details). Post results. Share automation ideas relevant to your niche. Teaching builds authority faster than self-promotion. Start this at day 60 regardless of whether you feel ready.</p></div></div>
+
+  <div class="good-box">
+    <div class="glabel">Day 90 Success Metric</div>
+    <p>$2,000–$4,000 in revenue. 2–3 clients. At least one on a monthly retainer. Basic SOPs written for your main service. LinkedIn posting consistently. If you hit this, you have a real business — not just a freelance experiment.</p>
+  </div>
+</section>
+
+<!-- P12: 180 Days -->
+<section class="page" id="p12">
+  <div class="page-eyebrow">Module 13 · Roadmap</div>
+  <div class="page-title">Days 91–180: Scale to $8k–$15k/Month</div>
+  <div class="page-subtitle">Systemize what works. Delegate what drains you. Turn your repeatable project into a productized offer.</div>
+
+  <span class="phase-badge phase-4" style="margin-bottom:20px; display:inline-block;">Phase 4 — Scale</span>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-label">Month 4</div>
+      <div class="tl-title">Productize your best service</div>
+      <div class="tl-body">Look at the 3–4 projects you've delivered. What was most common? Package that into a fixed-scope, fixed-price product. Give it a name, set a clear deliverable, write a one-page description. Sell this as your main offer.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--green)"></div>
+      <div class="tl-label">Month 4–5</div>
+      <div class="tl-title">Hire first part-time contractor</div>
+      <div class="tl-body">When you're at 80% capacity and turning down work, it's time. Hire a Make.com specialist or automation VA on Upwork. Pay per project. Don't hire full-time employees until you have $10k+/month consistent revenue.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--amber)"></div>
+      <div class="tl-label">Month 5</div>
+      <div class="tl-title">Launch case study content campaign</div>
+      <div class="tl-body">Turn your best client result into a detailed LinkedIn post. Write exactly what problem they had, what you built, and the measured result. This single post can bring 3–5 inbound inquiries if the result is specific and compelling.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--coral)"></div>
+      <div class="tl-label">Month 6</div>
+      <div class="tl-title">Build a referral system</div>
+      <div class="tl-body">Ask every satisfied client formally: "For every referral that becomes a client, I'll give you $200 (or one month free on your retainer)." Referrals close faster and cost nothing to acquire. This is your highest-ROI growth lever.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Day 180 Revenue Target</div>
+    <div class="kv-row"><div class="kv-key">Project income</div><div class="kv-val">2–3 projects/month × $2,500–$4,000 each = $5,000–$12,000</div></div>
+    <div class="kv-row"><div class="kv-key">Retainer income</div><div class="kv-val">4–6 clients × $400–$700/month = $1,600–$4,200</div></div>
+    <div class="kv-row"><div class="kv-key">Total target</div><div class="kv-val" style="color: var(--green); font-weight:600;">$6,600–$16,200/month</div></div>
+  </div>
+</section>
+
+<!-- P13: First Client -->
+<section class="page" id="p13">
+  <div class="page-eyebrow">Module 14 · Getting Clients</div>
+  <div class="page-title">How to Get Your First Client With No Experience</div>
+  <div class="page-subtitle">No portfolio. No testimonials. No case studies. Here are the five paths that actually work.</div>
+
+  <div class="step-block">
+    <div class="step-num">01</div>
+    <div class="step-content">
+      <div class="step-title">Warm Network First</div>
+      <p>Contact every person you know who owns or works in a business. Not to pitch — to have a conversation about what they do. Ask about their biggest operational headache. If automation could solve it, offer to build something at a steep discount for a testimonial. Your first client is probably already in your phone.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">02</div>
+    <div class="step-content">
+      <div class="step-title">Free Audit as Lead Generator</div>
+      <p>Offer a "Free AI Automation Audit" — a 30-minute call where you analyze a business's operations and identify 3 processes that could be automated. You give real, specific value. At the end, you naturally present: "I can build #1 for you. Here's how." Conversion rate from audit to paid project: 30–50% when you do it right.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">03</div>
+    <div class="step-content">
+      <div class="step-title">LinkedIn Cold DM — The Right Way</div>
+      <p>Find business owners in your niche. Message: "Hi [Name] — I noticed your agency does X. I help [niche] businesses automate [specific problem] — I built a demo for a [niche] firm recently. Mind if I send over the 2-min walkthrough?" Short. Specific. No pitch yet. Get permission to show the demo first.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">04</div>
+    <div class="step-content">
+      <div class="step-title">Local Business Outreach</div>
+      <p>Walk into local businesses in your niche (real estate offices, clinics, small agencies). Ask to speak with the owner. You get more attention than 100 emails. Say: "I'm building AI automation solutions for [niche] businesses nearby. Could I show you something in 5 minutes?" Local = less competition.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">05</div>
+    <div class="step-content">
+      <div class="step-title">Niche Facebook Groups / Forums</div>
+      <p>Join groups where your target clients hang out. Don't spam. Contribute for 2 weeks. Then post: "I recently built an AI automation system for a [niche] business that saved them X hours/week. Happy to share what I learned if anyone's interested." DMs will come to you.</p>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <div class="wlabel">What Won't Work</div>
+    <p>Posting on Fiverr and waiting. Mass-blasting 100 generic emails. Posting "I'm open for clients!" on LinkedIn. Cold calling without personalization. These generate noise, not leads. Every outreach must be specific enough that the person thinks you researched them personally — even if you spent 3 minutes doing it.</p>
+  </div>
+</section>
+
+<!-- P14: Portfolio -->
+<section class="page" id="p14">
+  <div class="page-eyebrow">Module 15 · Getting Clients</div>
+  <div class="page-title">How to Build a Portfolio Without Clients</div>
+  <div class="page-subtitle">The chicken-and-egg problem. Here's how to break it — legitimately.</div>
+
+  <div class="step-block">
+    <div class="step-num">01</div>
+    <div class="step-content">
+      <div class="step-title">Build 2–3 Demo Projects for Fictional Businesses</div>
+      <p>Create a complete, working automation as if you were hired by "Sunrise Real Estate Agency" or "Bloom Skincare Clinic." Use real tools, real API calls, real data flow. Record a Loom walkthrough narrating every feature. This looks exactly like client work to someone evaluating you.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">02</div>
+    <div class="step-content">
+      <div class="step-title">Build Something for a Non-Profit or Local Cause</div>
+      <p>Approach a local charity or university society and offer to build an automation for free. Real client. Real constraints. Real deliverable. A legitimate case study. Carry it in your portfolio as proof of real-world work — because it is.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">03</div>
+    <div class="step-content">
+      <div class="step-title">Build Tools for Yourself and Document It</div>
+      <p>Automate something in your own life or business. Your LinkedIn content scheduler. Your lead tracking system. Your email response system. Then write a detailed post about how you built it and what it does. Demonstrates skill more effectively than claiming skill.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">04</div>
+    <div class="step-content">
+      <div class="step-title">Heavily Discounted First Client (Not Free)</div>
+      <p>Charge $200–$300 for something worth $1,500. This isn't charity — it's buying a case study. Be transparent: "My standard rate is $1,500 but I'm building case studies right now and happy to do this at $300 in exchange for a testimonial and detailed feedback." Most will agree.</p>
+    </div>
+  </div>
+
+  <div class="good-box">
+    <div class="glabel">The Portfolio Rule</div>
+    <p>Quality of 2 strong demos beats quantity of 8 mediocre ones. Each portfolio piece should show: the problem, what you built, and the measurable result (even if estimated for a demo). A bad portfolio actively hurts you — it signals low standards.</p>
+  </div>
+</section>
+
+<!-- P15: Freelancing vs Outreach -->
+<section class="page" id="p15">
+  <div class="page-eyebrow">Module 16 · Getting Clients</div>
+  <div class="page-title">Freelancing Platforms vs Direct Outreach</div>
+  <div class="page-subtitle">This isn't an either/or choice — it's a sequencing question. The order matters enormously.</div>
+
+  <div class="grid2" style="margin-bottom: 24px;">
+    <div class="card" style="margin:0; border-color: rgba(108,111,255,0.2);">
+      <span class="pill pill-purple" style="margin-bottom:12px; display:inline-block;">Freelancing Platforms</span>
+      <div class="card-title" style="margin-bottom:10px;">Upwork / Fiverr / Toptal</div>
+      <ul class="plain">
+        <li>Lower barrier to first client</li>
+        <li>Platform credibility substitutes for your own</li>
+        <li>Good for skill-building with real briefs</li>
+        <li>Race to bottom on price</li>
+        <li>Platform takes 20% of your income</li>
+        <li>Hard to move clients off platform</li>
+        <li>You compete with $5/hour workers globally</li>
+      </ul>
+    </div>
+    <div class="card" style="margin:0; border-color: rgba(52,211,153,0.2);">
+      <span class="pill pill-green" style="margin-bottom:12px; display:inline-block;">Direct Outreach</span>
+      <div class="card-title" style="margin-bottom:10px;">LinkedIn / Email / In-person</div>
+      <ul class="plain">
+        <li>Higher quality clients</li>
+        <li>No platform fees</li>
+        <li>You own the relationship</li>
+        <li>Harder to get initial traction</li>
+        <li>Requires more upfront effort</li>
+        <li>Better for scaling to agency</li>
+        <li>Retainers are much easier to sell</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Recommended Sequence</div>
+    <div class="kv-row"><div class="kv-key">Month 1</div><div class="kv-val">Warm network + direct LinkedIn outreach. Get your first 1–2 clients from people you already know or can reach personally.</div></div>
+    <div class="kv-row"><div class="kv-key">Month 2–3</div><div class="kv-val">Add Upwork as a secondary channel to fill gaps and get real project experience with different client types. Set your rate at $40–$60/hour to avoid the bottom tier.</div></div>
+    <div class="kv-row"><div class="kv-key">Month 4+</div><div class="kv-val">Shift almost entirely to direct outreach + referrals + inbound from LinkedIn content. Reduce platform dependency as your reputation builds.</div></div>
+  </div>
+
+  <div class="truth-box">
+    <div class="tlabel">The Real Ceiling</div>
+    <p>Nobody builds a $15k+/month agency through Fiverr. Platforms are training wheels. Useful early, limiting later. The founders who scale are the ones who build their own client pipeline through outreach, referrals, and content — not platforms.</p>
+  </div>
+</section>
+
+<!-- P16: Offers -->
+<section class="page" id="p16">
+  <div class="page-eyebrow">Module 17 · Getting Clients</div>
+  <div class="page-title">How to Create Offers That Businesses Buy</div>
+  <div class="page-subtitle">Most "offers" fail because they describe what you do, not what the client gets. Nobody buys features. They buy outcomes.</div>
+
+  <div class="truth-box">
+    <div class="tlabel">The Deadly Mistake</div>
+    <p>Bad offer: "I'll build you a Make.com + OpenAI automation workflow." Good offer: "I'll build you a system that automatically follows up with every new lead within 90 seconds — so you never lose a warm prospect to a competitor who responded faster."</p>
+  </div>
+
+  <h3>The Anatomy of a Strong Offer</h3>
+  <div class="step-block"><div class="step-num">1</div><div class="step-content"><div class="step-title">Name the specific pain</div><p>"Right now, your team spends X hours per week doing Y manually..."</p></div></div>
+  <div class="step-block"><div class="step-num">2</div><div class="step-content"><div class="step-title">Describe the transformation</div><p>"After working with me, that process runs automatically in the background while you focus on..."</p></div></div>
+  <div class="step-block"><div class="step-num">3</div><div class="step-content"><div class="step-title">State what's included (deliverables, not tech)</div><p>"You get: a fully built automation, a video walkthrough, 30 days of support, and a training doc for your team." No "API integrations" or "webhook configuration."</p></div></div>
+  <div class="step-block"><div class="step-num">4</div><div class="step-content"><div class="step-title">Remove risk</div><p>"If we don't achieve [specific outcome] within 30 days, I'll fix it at no extra charge." A guarantee shows confidence and removes the biggest objection.</p></div></div>
+  <div class="step-block"><div class="step-num">5</div><div class="step-content"><div class="step-title">Make the price feel small relative to the value</div><p>"This saves you ~15 hours/week at your current billing rate of $100/hour — that's $6,000/month in recovered time. My fee is $2,000." Anchor to their time cost, not your effort cost.</p></div></div>
+
+  <div class="good-box">
+    <div class="glabel">Template for Your Offer Statement</div>
+    <p>"I help [specific niche] automate [specific process] so they can [specific outcome] — without [the main frustration they have right now]. My clients typically [result: save X hours / close Y% more leads / reduce Z costs] within [timeframe]."</p>
+  </div>
+</section>
+
+<!-- P17: Pricing -->
+<section class="page" id="p17">
+  <div class="page-eyebrow">Module 18 · Getting Clients</div>
+  <div class="page-title">How to Price Your Services</div>
+  <div class="page-subtitle">Pricing is the skill beginners get most wrong. They charge for their time. You should charge for the business outcome.</div>
+
+  <div class="card">
+    <div class="card-title">Pricing by Stage</div>
+    <div class="kv-row"><div class="kv-key">Month 1–2 (no case studies)</div><div class="kv-val">$500–$1,500 per project. Low price buys you a case study. Acceptable temporarily.</div></div>
+    <div class="kv-row"><div class="kv-key">Month 3–4 (1–2 case studies)</div><div class="kv-val">$1,500–$3,000 per project. You now have proof. Price reflects that.</div></div>
+    <div class="kv-row"><div class="kv-key">Month 5–6 (3+ case studies)</div><div class="kv-val">$3,000–$6,000 per project. Standard market rate for a functional automation.</div></div>
+    <div class="kv-row"><div class="kv-key">Year 2+ (strong reputation)</div><div class="kv-val">$5,000–$15,000+ per complex project. Niche expert pricing.</div></div>
+  </div>
+
+  <h3>Monthly Retainer Pricing</h3>
+  <div class="grid3">
+    <div class="card" style="margin:0; text-align:center;">
+      <div class="card-title">Basic</div>
+      <div class="big-stat" style="font-size:26px; margin: 8px 0;">$300–500</div>
+      <p style="font-size:12px;">Monitoring + bug fixes + up to 1 new automation/month</p>
+    </div>
+    <div class="card" style="margin:0; text-align:center; border-color: rgba(108,111,255,0.3);">
+      <div class="card-title">Growth</div>
+      <div class="big-stat" style="font-size:26px; margin: 8px 0;">$600–1k</div>
+      <p style="font-size:12px;">Everything in Basic + 3 automations + monthly strategy call</p>
+    </div>
+    <div class="card" style="margin:0; text-align:center;">
+      <div class="card-title">Premium</div>
+      <div class="big-stat" style="font-size:26px; margin: 8px 0;">$1.5k–3k</div>
+      <p style="font-size:12px;">Unlimited changes + priority support + full AI ops audit quarterly</p>
+    </div>
+  </div>
+
+  <div class="warning-box" style="margin-top:20px;">
+    <div class="wlabel">Pricing Mistakes to Avoid</div>
+    <p>Hourly pricing for automations is wrong — a senior builder does the same work faster, meaning they earn less. Charge per project or per outcome. Never discount more than 30% without getting something in return (testimonial, referral, case study rights). Raising prices is easier than you think — most clients don't blink at 20–30% increases if you've delivered well.</p>
+  </div>
+</section>
+
+<!-- P18: Solo vs Hire -->
+<section class="page" id="p18">
+  <div class="page-eyebrow">Module 19 · Business Building</div>
+  <div class="page-title">Stay Solo vs Hire — The Decision Framework</div>
+  <div class="page-subtitle">Hiring too early is one of the most common ways to destroy cash flow in a startup. Hiring too late burns you out and stunts growth. Here's the real framework.</div>
+
+  <div class="truth-box">
+    <div class="tlabel">Rule of Thumb</div>
+    <p>Don't hire until you're turning away paid work consistently. Turning away one client is not a signal. Turning away 3+ clients in a month because you're at capacity — that's the signal.</p>
+  </div>
+
+  <h3>Stay Solo Until...</h3>
+  <ul class="plain" style="margin-bottom: 24px;">
+    <li>You have $5,000–$8,000+/month in consistent revenue</li>
+    <li>You're working 50+ hours/week and declining work</li>
+    <li>You have documented SOPs for every major process</li>
+    <li>You can afford 3 months of their pay even if they don't generate revenue immediately</li>
+    <li>You know exactly what you're hiring them to do</li>
+  </ul>
+
+  <h3>Who to Hire First</h3>
+
+  <div class="step-block">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <div class="step-title">Part-time Automation Builder (Contractor)</div>
+      <p>Find on Upwork. Hire per project. They handle the technical builds while you focus on sales, strategy, and client relationships. Test with a small project ($200–$500) before giving them larger work. This is your first hire — not a full-time employee.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <div class="step-title">Virtual Assistant</div>
+      <p>For outreach, CRM management, scheduling, and basic admin. $5–$15/hour through OnlineJobs.ph or Upwork. Frees 10–15 hours/week that you're currently spending on low-value tasks.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <div class="step-title">Account Manager / Client Success (Month 9–12)</div>
+      <p>When you have 8+ retainer clients, you need someone managing relationships, delivering updates, and handling support. This is when the business truly stops depending on just you.</p>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <div class="wlabel">The Hiring Trap</div>
+    <p>Hiring someone "to help" without a specific, measurable role is how you waste $3,000 and end up managing someone instead of building clients. Every hire must have: a clear job description, specific outputs they're responsible for, and a way to measure if they're succeeding after 30 days.</p>
+  </div>
+</section>
+
+<!-- P19: Systems -->
+<section class="page" id="p19">
+  <div class="page-eyebrow">Module 20 · Business Building</div>
+  <div class="page-title">Systems & Workflows Your Startup Needs</div>
+  <div class="page-subtitle">A business without systems is just a person doing random work every day. Build these 5 systems in order.</div>
+
+  <div class="offer-card">
+    <div class="offer-header"><div class="offer-name">System 1: Lead Tracking</div><span class="pill pill-green">Build in Month 1</span></div>
+    <div class="offer-body"><p style="font-size:13px;">An Airtable or Notion database with every prospective client: name, company, outreach date, reply status, call scheduled, proposal sent, outcome. Review it daily. Update it after every interaction. You can't manage what you don't track.</p></div>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-header"><div class="offer-name">System 2: Client Onboarding</div><span class="pill pill-green">Build When First Client Signs</span></div>
+    <div class="offer-body"><p style="font-size:13px;">A repeatable process for every new client: welcome email → access form (get their tool logins) → kick-off call → project brief → timeline in writing. This prevents the chaos of figuring out onboarding fresh every time.</p></div>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-header"><div class="offer-name">System 3: Project Delivery</div><span class="pill pill-amber">Build in Month 2</span></div>
+    <div class="offer-body"><p style="font-size:13px;">A ClickUp or Notion project template for every build: discovery → scoping → build → QA → client review → delivery → handoff → 30-day check-in. Same template, every project. No missed steps.</p></div>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-header"><div class="offer-name">System 4: Content & Outreach</div><span class="pill pill-purple">Build in Month 2</span></div>
+    <div class="offer-body"><p style="font-size:13px;">A content calendar (3 posts/week on LinkedIn) + outreach tracker (20 new contacts/week). Batching content on Sunday for the whole week means you never miss a post because you're "too busy."</p></div>
+  </div>
+
+  <div class="offer-card">
+    <div class="offer-header"><div class="offer-name">System 5: Finance Tracking</div><span class="pill pill-amber">Build in Month 1</span></div>
+    <div class="offer-body"><p style="font-size:13px;">A simple spreadsheet: income per client, expenses, profit. Review weekly. Know your numbers. Too many founders have no idea if they're actually profitable after tool costs. Ignorance here is dangerous.</p></div>
+  </div>
+</section>
+
+<!-- P20: Client Management -->
+<section class="page" id="p20">
+  <div class="page-eyebrow">Module 21 · Business Building</div>
+  <div class="page-title">How to Manage Clients Professionally</div>
+  <div class="page-subtitle">Most client relationships fail not because of bad technical work — but because of poor communication and unclear expectations. Fix this before it becomes a problem.</div>
+
+  <div class="step-block"><div class="step-num">1</div><div class="step-content"><div class="step-title">Set Expectations in Writing Before Starting</div><p>The proposal should state: what you'll deliver, what you will NOT deliver, the timeline, how communication happens (which platform, how often, response time), and what you need from them to proceed. "Scope creep" is always a contract problem, not a client problem.</p></div></div>
+
+  <div class="step-block"><div class="step-num">2</div><div class="step-content"><div class="step-title">Weekly Status Update (Even If Nothing Changed)</div><p>Send a short Loom or written update every Monday: what was done last week, what's happening this week, any blockers. Clients who feel informed are calm. Clients who don't know what's happening panic and micromanage. Your silence creates anxiety.</p></div></div>
+
+  <div class="step-block"><div class="step-num">3</div><div class="step-content"><div class="step-title">Deliver Early, Flag Issues Immediately</div><p>Always communicate a problem the moment you know about it — not when it becomes a crisis. "I hit a snag with X — here's what I'm doing about it and the revised ETA" is a trustworthy response. Silence followed by a missed deadline is a trust-destroying response.</p></div></div>
+
+  <div class="step-block"><div class="step-num">4</div><div class="step-content"><div class="step-title">Create a Client Portal</div><p>A Notion page per client with: their project status, links to deliverables, a FAQ, and how to reach you. Clients who can check the status themselves send 70% fewer "just checking in" emails.</p></div></div>
+
+  <div class="step-block"><div class="step-num">5</div><div class="step-content"><div class="step-title">Monthly Check-In Call (Retainer Clients)</div><p>For every retainer client: a 30-minute monthly call to review what ran, what's performing, and what to automate next. This is also where upsells happen naturally — you find new problems, you solve them for a fee.</p></div></div>
+
+  <div class="good-box">
+    <div class="glabel">The Real Secret to Client Retention</div>
+    <p>Clients stay when they feel the relationship is proactive, not reactive. If the client is always the one chasing you for updates, they'll leave. If you're always one step ahead of them with information and ideas, they'll never want to leave — and they'll refer everyone they know.</p>
+  </div>
+</section>
+
+<!-- P21: SOPs -->
+<section class="page" id="p21">
+  <div class="page-eyebrow">Module 22 · Business Building</div>
+  <div class="page-title">How to Create SOPs & Document Your Business</div>
+  <div class="page-subtitle">An SOP (Standard Operating Procedure) is a step-by-step document that lets anyone else do what you currently do. This is how you scale beyond yourself.</div>
+
+  <div class="truth-box">
+    <div class="tlabel">Why This Matters More Than You Think</div>
+    <p>Right now, all your business knowledge lives in your head. If you get sick, go on holiday, or want to hand work to a contractor, nothing works. SOPs are how a one-person business becomes a scalable company. Start writing them after your second project.</p>
+  </div>
+
+  <h3>The 5 SOPs to Write First</h3>
+
+  <div class="step-block"><div class="step-num">01</div><div class="step-content"><div class="step-title">Discovery Call SOP</div><p>The exact questions to ask on every discovery call. What information to capture. How to qualify a prospect. What to say at the end. How to follow up within 24 hours.</p></div></div>
+  <div class="step-block"><div class="step-num">02</div><div class="step-content"><div class="step-title">Proposal Writing SOP</div><p>Template structure for your proposals. How to calculate pricing. What to include and exclude. Where to send it. How to follow up if no response after 3 days.</p></div></div>
+  <div class="step-block"><div class="step-num">03</div><div class="step-content"><div class="step-title">Project Build SOP</div><p>Step-by-step checklist for building your main service (chatbot, lead automation, etc.). Every step from getting client access to final QA and handoff. A contractor should be able to follow it with minimal questions.</p></div></div>
+  <div class="step-block"><div class="step-num">04</div><div class="step-content"><div class="step-title">Client Onboarding SOP</div><p>What emails to send, when. What information to collect. How to set up their client portal. How to run the kick-off call. What to do on day 1 of the project.</p></div></div>
+  <div class="step-block"><div class="step-num">05</div><div class="step-content"><div class="step-title">Content / Outreach SOP</div><p>What to post on LinkedIn and when. How to research leads. The exact outreach message templates (and how to personalize them). How to follow up if no reply after 5 days.</p></div></div>
+
+  <div class="good-box">
+    <div class="glabel">SOP Format That Works</div>
+    <p>Don't overthink the format. In Notion: Title → Purpose (1 sentence: why this SOP exists) → Steps (numbered, each step with enough detail that someone who doesn't know your business could follow it) → Tools Used → Common Mistakes. Done. Use Loom videos inside SOPs for complex visual steps.</p>
+  </div>
+</section>
+
+<!-- P22: Recurring Revenue -->
+<section class="page" id="p22">
+  <div class="page-eyebrow">Module 23 · Business Building</div>
+  <div class="page-title">How to Build Recurring Monthly Income</div>
+  <div class="page-subtitle">Project income is unpredictable. Retainer income is the foundation of a real business. Here's how to convert one-off projects into monthly revenue.</div>
+
+  <h3>The Retainer Pitch (After Every Project)</h3>
+  <div class="card">
+    <div class="card-title">Script That Works</div>
+    <p style="font-size:13px; color: var(--accent2); font-style: italic; line-height: 1.8;">"The automation is live and working well. Going forward, I offer a maintenance plan where I monitor the system, fix any issues, update it when your processes change, and add new automations as you grow. Most clients on this plan get $X value per month from the new automations alone. It's $[price]/month. Would you like to add this on?"</p>
+  </div>
+
+  <h3>5 Ways to Create Recurring Revenue</h3>
+  <div class="step-block"><div class="step-num">1</div><div class="step-content"><div class="step-title">Maintenance Retainer</div><p>Monthly fee to keep their automation running, monitored, and updated. Low effort once built. Clients value peace of mind. $300–$600/month per client.</p></div></div>
+  <div class="step-block"><div class="step-num">2</div><div class="step-content"><div class="step-title">Growth Retainer</div><p>Monthly fee that includes building 2–3 new automations per month + maintenance. This is a full AI ops partnership. $800–$2,000/month.</p></div></div>
+  <div class="step-block"><div class="step-num">3</div><div class="step-content"><div class="step-title">API Cost Coverage + Markup</div><p>Pay for their Make.com and OpenAI API costs on your account. Charge them $X/month which includes a 30% markup. They simplify their billing; you earn passively.</p></div></div>
+  <div class="step-block"><div class="step-num">4</div><div class="step-content"><div class="step-title">Monthly Content Automation Service</div><p>Run their content pipeline every month. Generate 30 social posts from 4 blog articles using AI. Deliver it monthly. A productized service sold on subscription.</p></div></div>
+  <div class="step-block"><div class="step-num">5</div><div class="step-content"><div class="step-title">AI Chatbot Hosting + Updates</div><p>Host their chatbot on your own servers/account. Charge monthly for hosting + uptime + content updates. Clients rarely move chatbots once working — extremely sticky income.</p></div></div>
+
+  <div class="card" style="margin-top:20px;">
+    <div class="card-title">Target: Recurring Revenue Milestones</div>
+    <div class="kv-row"><div class="kv-key">Month 3</div><div class="kv-val">1 retainer client → $400/month baseline</div></div>
+    <div class="kv-row"><div class="kv-key">Month 6</div><div class="kv-val">5 retainer clients → $2,500–$4,000/month guaranteed</div></div>
+    <div class="kv-row"><div class="kv-key">Month 12</div><div class="kv-val">12–15 retainer clients → $8,000–$15,000/month without new projects</div></div>
+  </div>
+</section>
+
+<!-- P23: Scale -->
+<section class="page" id="p23">
+  <div class="page-eyebrow">Module 24 · Business Building</div>
+  <div class="page-title">How to Scale From Freelancer to Agency</div>
+  <div class="page-subtitle">The journey has 4 distinct stages. Most people try to skip stages 2 and 3 and wonder why they're stuck.</div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot" style="background: var(--muted)"></div>
+      <div class="tl-label">Stage 1: Solo Freelancer</div>
+      <div class="tl-title">You do everything</div>
+      <div class="tl-body">Sales, delivery, client management, admin. Revenue: $0–$5k/month. Most people are here. The bottleneck is your time. The goal is to get to $5k/month consistently before moving to Stage 2.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background: var(--accent)"></div>
+      <div class="tl-label">Stage 2: Operator</div>
+      <div class="tl-title">You focus on sales + strategy; contractors do delivery</div>
+      <div class="tl-body">You hire 1–2 part-time contractors for builds. You focus on selling, scoping, and managing relationships. Revenue: $5k–$15k/month. The bottleneck shifts from time to lead volume and sales skill.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background: var(--green)"></div>
+      <div class="tl-label">Stage 3: Agency Owner</div>
+      <div class="tl-title">You lead a team; someone else manages clients</div>
+      <div class="tl-body">A dedicated project manager handles client communication. You hire a salesperson or use inbound leads from your content. You focus on business strategy and product development. Revenue: $15k–$50k/month.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background: var(--amber)"></div>
+      <div class="tl-label">Stage 4: CEO</div>
+      <div class="tl-title">The business runs without your daily involvement</div>
+      <div class="tl-body">You've built systems and a leadership team that keeps everything moving. You focus on growth, partnerships, and product direction. Revenue: $50k+/month. This is a 2–3 year journey minimum, done right.</div>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <div class="wlabel">The Stage 2 Trap</div>
+    <p>Most people try to hire delivery contractors before their own sales process is stable. Then the contractor has no work, you're paying them anyway, and the client relationship is disjointed. Validate your sales process first. Then delegate delivery.</p>
+  </div>
+</section>
+
+<!-- P24: Routine -->
+<section class="page" id="p24">
+  <div class="page-eyebrow">Module 25 · Mindset</div>
+  <div class="page-title">Daily Routine of a Successful Startup Founder</div>
+  <div class="page-subtitle">There's no magic morning routine. There's only consistent prioritization of the highest-leverage activities. Here's a practical daily structure that works.</div>
+
+  <div class="card">
+    <div class="card-title">The Daily Framework (5–6 hours of focused work)</div>
+
+    <div class="routine-block">
+      <div class="routine-time">Hour 1</div>
+      <div class="routine-text"><strong style="color: var(--accent2)">Outreach & Follow-up</strong> — Send 5–10 personalized messages. Follow up on existing prospects. Review your CRM. Do this first because it's most important and easiest to deprioritize.</div>
+    </div>
+
+    <div class="routine-block">
+      <div class="routine-time">Hours 2–4</div>
+      <div class="routine-text"><strong style="color: var(--green)">Build & Client Work</strong> — Dedicated time for building automations, writing proposals, or delivering for current clients. No distractions. Phone off. This is your most valuable time.</div>
+    </div>
+
+    <div class="routine-block">
+      <div class="routine-time">Hour 4.5</div>
+      <div class="routine-text"><strong style="color: var(--amber)">Learning (30 min)</strong> — A YouTube tutorial, a chapter on prompting, a new Make.com feature. Every day. Compounding knowledge is your real competitive advantage in this industry.</div>
+    </div>
+
+    <div class="routine-block">
+      <div class="routine-time">Hour 5</div>
+      <div class="routine-text"><strong style="color: var(--accent)">Content Creation</strong> — Write or draft one LinkedIn post. Take 20 minutes, not 2 hours. Batch-write 3 posts on one day per week if daily writing isn't sustainable.</div>
+    </div>
+
+    <div class="routine-block">
+      <div class="routine-time">Hour 5.5</div>
+      <div class="routine-text"><strong style="color: var(--coral)">Admin & Review</strong> — Respond to client messages, update trackers, review finances weekly. The boring stuff that keeps the business from falling apart.</div>
+    </div>
+  </div>
+
+  <div class="good-box">
+    <div class="glabel">The Only Rule That Matters</div>
+    <p>Do something that moves the business forward every single day. Even on bad days. Even on busy days. Even when you don't feel like it. The founders who fail are the ones who wait for motivation. The ones who win treat business development like a job — not a mood.</p>
+  </div>
+</section>
+
+<!-- P25: Mistakes -->
+<section class="page" id="p25">
+  <div class="page-eyebrow">Module 26 · Mindset</div>
+  <div class="page-title">Common Beginner Mistakes</div>
+  <div class="page-subtitle">These mistakes are so common they're almost a rite of passage. Skip the tuition fees — read these instead.</div>
+
+  <div class="mistake-item">
+    <div class="mistake-num">M01</div>
+    <div>
+      <strong>Spending weeks learning tools before talking to a single client</strong>
+      <p style="font-size:13px; color: var(--muted); margin-top:4px;">Tool knowledge without client conversations is theoretical. Talk to 5 businesses in week 1. Your niche and offer will become obvious from those conversations.</p>
+    </div>
+  </div>
+
+  <div class="mistake-item">
+    <div class="mistake-num">M02</div>
+    <div>
+      <strong>Targeting everyone ("any business that needs AI")</strong>
+      <p style="font-size:13px; color: var(--muted); margin-top:4px;">Generalists compete on price. Specialists command premiums. "I help real estate agencies" beats "I help businesses" in every outreach scenario.</p>
+    </div>
+  </div>
+
+  <div class="mistake-item">
+    <div class="mistake-num">M03</div>
+    <div>
+      <strong>Building a beautiful website instead of outreaching</strong>
+      <p style="font-size:13px; color: var(--muted); margin-top:4px;">The website doesn't get you clients. Outreach gets you clients. The website is for social proof after you already have traction.</p>
+    </div>
+  </div>
+
+  <div class="mistake-item">
+    <div class="mistake-num">M04</div>
+    <div>
+      <strong>Working for free "to build portfolio"</strong>
+      <p style="font-size:13px; color: var(--muted); margin-top:4px;">Free work attracts the worst clients, devalues your service, and creates bad dynamics. Charge a discounted rate instead. Even $200 changes the relationship.</p>
+    </div>
+  </div>
+
+  <div class="mistake-item">
+    <div class="mistake-num">M05</div>
+    <div>
+      <strong>Stopping outreach when the first client starts</strong>
+      <p style="font-size:13px; color: var(--muted); margin-top:4px;">Every project ends. If you only have one client, when they end you have zero. Pipeline must run continuously regardless of current client count.</p>
+    </div>
+  </div>
+
+  <div class="mistake-item">
+    <div class="mistake-num">M06</div>
+    <div>
+      <strong>Underpricing and then resenting the client</strong>
+      <p style="font-size:13px; color: var(--muted); margin-top:4px;">You said yes to a bad price. They didn't force you. Raise prices client by client. Say no to projects that don't pay enough. Your time has a real cost.</p>
+    </div>
+  </div>
+
+  <div class="mistake-item">
+    <div class="mistake-num">M07</div>
+    <div>
+      <strong>Never documenting anything</strong>
+      <p style="font-size:13px; color: var(--muted); margin-top:4px;">Without SOPs, you rebuild everything from scratch every time. Without a CRM, you lose track of leads. Systems compound; memory doesn't.</p>
+    </div>
+  </div>
+
+  <div class="mistake-item">
+    <div class="mistake-num">M08</div>
+    <div>
+      <strong>Comparing month 1 to someone else's year 3</strong>
+      <p style="font-size:13px; color: var(--muted); margin-top:4px;">The "overnight success" agencies on LinkedIn are showing you their highlight reel after 18 months of quiet grinding. Focus on your own metrics and trajectory only.</p>
+    </div>
+  </div>
+</section>
+
+<!-- P26: LinkedIn -->
+<section class="page" id="p26">
+  <div class="page-eyebrow">Module 27 · Mindset</div>
+  <div class="page-title">How to Build a Personal Brand on LinkedIn</div>
+  <div class="page-subtitle">LinkedIn is the single best client acquisition channel for B2B service businesses. Most people use it wrong. Here's what actually works.</div>
+
+  <div class="truth-box">
+    <div class="tlabel">The Core Mistake</div>
+    <p>"I'm open for clients" posts, vague posts about AI being the future, and self-promotional content get ignored. LinkedIn rewards specificity, proof, and consistency — not announcements.</p>
+  </div>
+
+  <h3>Content That Generates Client Leads</h3>
+
+  <div class="step-block"><div class="step-num">1</div><div class="step-content"><div class="step-title">Case Study Posts (Most Powerful)</div><p>"I just built an automation for a [niche] business that [result]. Here's exactly how I did it in 5 steps." Specific, educational, proof-based. These get DMs. Write one per week if you have the material.</p></div></div>
+
+  <div class="step-block"><div class="step-num">2</div><div class="step-content"><div class="step-title">"I Found a Problem" Posts</div><p>"I audited 5 real estate agencies this week. Every single one is manually doing X. Here's why that costs them $Y/month and the automation that fixes it." Niche-specific insight signals authority without needing a portfolio.</p></div></div>
+
+  <div class="step-block"><div class="step-num">3</div><div class="step-content"><div class="step-title">Tool Tip Posts</div><p>"One Make.com trick I use to [save time / fix a common problem]." Easy to write, valuable to your audience, positions you as an expert. Even beginners know 3–5 things most people don't.</p></div></div>
+
+  <div class="step-block"><div class="step-num">4</div><div class="step-content"><div class="step-title">Opinion / Contrarian Posts</div><p>"Everyone says you should build AI chatbots first. I think that's wrong for most small businesses. Here's why." Polarizing but reasoned opinions get more engagement than neutral content. Takes confidence — worth it.</p></div></div>
+
+  <div class="card">
+    <div class="card-title">Profile Optimization Checklist</div>
+    <div class="kv-row"><div class="kv-key">Headline</div><div class="kv-val">I help [niche] automate [process] → [outcome] using AI. Not "Founder at X Company."</div></div>
+    <div class="kv-row"><div class="kv-key">Profile photo</div><div class="kv-val">Professional, smiling, good lighting. Not a logo. Not a selfie.</div></div>
+    <div class="kv-row"><div class="kv-key">Banner</div><div class="kv-val">What you do + niche + one result. Canva makes this easy.</div></div>
+    <div class="kv-row"><div class="kv-key">Featured section</div><div class="kv-val">Link your best case study, a demo video, or your Calendly. This is prime real estate.</div></div>
+    <div class="kv-row"><div class="kv-key">Posting frequency</div><div class="kv-val">3x per week minimum for the first 6 months. Consistency beats perfection.</div></div>
+  </div>
+</section>
+
+<!-- P27: Run With AI -->
+<section class="page" id="p27">
+  <div class="page-eyebrow">Module 28 · Mindset</div>
+  <div class="page-title">How to Run Your Startup Using AI</div>
+  <div class="page-subtitle">If you're selling AI automation, you should be the best example of it. Your own startup should be partially automated from day one.</div>
+
+  <div class="step-block"><div class="step-num">1</div><div class="step-content"><div class="step-title">Proposal Drafting</div><p>Feed Claude or GPT-4 your discovery call notes. Ask it to draft a proposal outline with problem statement, solution, deliverables, and pricing rationale. Edit it. Takes 20 minutes instead of 3 hours.</p></div></div>
+
+  <div class="step-block"><div class="step-num">2</div><div class="step-content"><div class="step-title">LinkedIn Content Calendar</div><p>Once a week, give Claude 5 bullet points from your recent work and ask it to draft 3 LinkedIn posts in your voice. Review, edit to sound like you, schedule. Content creation goes from 3 hours to 40 minutes.</p></div></div>
+
+  <div class="step-block"><div class="step-num">3</div><div class="step-content"><div class="step-title">Outreach Personalization</div><p>Give Claude a company name and LinkedIn URL. Ask it to identify one specific thing to reference in a personalized DM. Speeds up research per contact from 10 minutes to 2 minutes.</p></div></div>
+
+  <div class="step-block"><div class="step-num">4</div><div class="step-content"><div class="step-title">Meeting Summaries & Action Items</div><p>Record every discovery and client call with Fathom or Otter.ai. These tools auto-generate AI summaries and action items. Never manually take notes on a call again.</p></div></div>
+
+  <div class="step-block"><div class="step-num">5</div><div class="step-content"><div class="step-title">Research & Competitive Analysis</div><p>Instead of reading 15 articles about a niche, give Claude the brief and ask it to summarize the industry, common pain points, and decision-maker profiles. Better research in 10% of the time.</p></div></div>
+
+  <div class="good-box">
+    <div class="glabel">The Compounding Effect</div>
+    <p>Saving 3 hours/day through AI on your own operations gives you 90 additional hours/month. At your billable rate, that's $3,000–$9,000 in reclaimed capacity. Use it on sales and delivery, not more admin.</p>
+  </div>
+</section>
+
+<!-- P28: CEO Mindset -->
+<section class="page" id="p28">
+  <div class="page-eyebrow">Module 29 · Mindset</div>
+  <div class="page-title">How to Think Like a Real CEO</div>
+  <div class="page-subtitle">Technical skill gets you the first client. CEO thinking gets you to $10k+/month and beyond. These are the actual mental models that separate operators from builders.</div>
+
+  <div class="ceo-principle">
+    <div class="cp-title">1. Revenue solves almost every problem</div>
+    <p>When in doubt, focus on activities that directly generate revenue. Outreach, proposals, sales calls. Everything else (website redesign, logo, branding, new tools) is secondary until you have consistent cash flow.</p>
+  </div>
+
+  <div class="ceo-principle">
+    <div class="cp-title">2. Your job is to make yourself replaceable</div>
+    <p>Every task you do that someone else could do is a liability, not an asset. Systematize it. Delegate it. Your highest-leverage work is thinking, selling, and strategic decisions — not formatting proposals or doing admin.</p>
+  </div>
+
+  <div class="ceo-principle">
+    <div class="cp-title">3. Say no more than you say yes</div>
+    <p>Every "yes" to a bad-fit client, a low-price project, or an irrelevant opportunity is a "no" to the right thing. Your focus is a scarce resource. Protect it aggressively.</p>
+  </div>
+
+  <div class="ceo-principle">
+    <div class="cp-title">4. Data over feelings</div>
+    <p>Track everything. What's your conversion rate from outreach to call? Call to proposal? Proposal to close? Which service has the highest margin? Feelings will tell you the business is going well when it isn't, and vice versa. Numbers don't lie.</p>
+  </div>
+
+  <div class="ceo-principle">
+    <div class="cp-title">5. Clients are not your boss</div>
+    <p>You are a service provider with expertise. You guide clients, push back on bad ideas, and tell them when they're wrong. Founders who are afraid of clients become yes-people who deliver mediocre work and never raise prices.</p>
+  </div>
+
+  <div class="ceo-principle">
+    <div class="cp-title">6. Speed of execution is a competitive advantage</div>
+    <p>Most people take 3 weeks to send a proposal that could've been sent in 3 days. Most people take 6 months to start that thing they've been "planning." Move fast. Iterate. Imperfect action beats perfect inaction every time in early-stage startups.</p>
+  </div>
+
+  <div class="ceo-principle">
+    <div class="cp-title">7. The business you have in 3 years reflects the habits you build today</div>
+    <p>Daily outreach compounds into a full pipeline. Daily content compounds into authority and inbound leads. Daily learning compounds into expertise that commands premium prices. None of it shows up in week 1. All of it shows up in year 2.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="card" style="border-color: rgba(108,111,255,0.3); margin-top: 0;">
+    <div class="card-title" style="color: var(--accent2);">Your First Action Right Now</div>
+    <p style="font-size:13px;">Close this document. Open LinkedIn. Find one person in your target niche. Send them a genuine message asking about their biggest operational challenge. That one action is worth more than rereading this playbook for a third time. The knowledge is only valuable when applied.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+function show(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  const target = document.getElementById(pageId);
+  if (target) {
+    target.classList.add('active');
+    target.closest('.main').scrollTop = 0;
+  }
+
+  const index = ['p0','p1','p2','p3','p4','p5','p6','p7','p8','p9','p10','p11','p12','p13','p14','p15','p16','p17','p18','p19','p20','p21','p22','p23','p24','p25','p26','p27','p28'].indexOf(pageId);
+  const navItems = document.querySelectorAll('.nav-item');
+  if (navItems[index]) navItems[index].classList.add('active');
+}
+</script>
+
+</body>
+</html>
